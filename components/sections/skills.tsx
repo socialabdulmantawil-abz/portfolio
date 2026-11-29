@@ -11,7 +11,7 @@ const skillGroups = [
   },
   {
     category: "Frameworks & Runtime",
-    skills: ["React", "Node.js"],
+    skills: ["React", "Node.js", "Django", "Flask", "PyTorch"],
   },
   {
     category: "Databases",
