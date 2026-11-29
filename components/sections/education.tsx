@@ -1,3 +1,4 @@
+import { GraduationCap } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Section } from "@/components/shared/section";
@@ -9,7 +10,7 @@ export function Education() {
     <Section id="education" aria-labelledby="education-title">
       <Container>
         <SectionHeading
-          eyebrow="Education"
+          icon={GraduationCap}
           title="Education"
           titleId="education-title"
         />

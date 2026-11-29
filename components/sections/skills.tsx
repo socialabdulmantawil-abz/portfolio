@@ -1,3 +1,4 @@
+import { CodeXml } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SkillCard } from "@/components/shared/skill-card";
@@ -27,7 +28,7 @@ export function Skills() {
     <Section id="skills" aria-labelledby="skills-title" className="bg-surface">
       <Container>
         <SectionHeading
-          eyebrow="Technical toolkit"
+          icon={CodeXml}
           title="Skills"
           description="Technologies and tools I work with."
           titleId="skills-title"

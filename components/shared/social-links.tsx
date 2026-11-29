@@ -1,18 +1,18 @@
-import { CodeXml } from "lucide-react";
 import { MotionInteraction } from "@/components/shared/motion-interaction";
+import { TechnologyIcon } from "@/components/shared/technology-icon";
 
 const socialProfiles = [
   {
     label: "GitHub",
     href: "https://github.com/socialabdulmantawil-abz",
-    Icon: CodeXml,
+    technology: "GitHub",
   },
 ] as const;
 
 export function SocialLinks() {
   return (
     <nav aria-label="Social profiles" className="flex flex-wrap gap-3">
-      {socialProfiles.map(({ label, href, Icon }) => (
+      {socialProfiles.map(({ label, href, technology }) => (
         <MotionInteraction
           key={label}
           className="inline-flex"
@@ -25,7 +25,7 @@ export function SocialLinks() {
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <Icon aria-hidden="true" className="size-4" />
+            <TechnologyIcon technology={technology} size={16} />
             {label}
           </a>
         </MotionInteraction>

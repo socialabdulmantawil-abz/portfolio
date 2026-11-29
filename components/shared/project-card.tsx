@@ -2,6 +2,7 @@ import { CodeXml, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
 import { Badge } from "@/components/ui/badge";
+import { TechnologyIcon } from "@/components/shared/technology-icon";
 import {
   Card,
   CardContent,
@@ -42,7 +43,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <ul className="flex flex-wrap gap-2">
             {project.technologies.map((technology) => (
               <li key={technology}>
-                <Badge variant="secondary">{technology}</Badge>
+                <Badge variant="secondary">
+                  <TechnologyIcon technology={technology} size={12} />
+                  {technology}
+                </Badge>
               </li>
             ))}
           </ul>
