@@ -2,9 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  MotionFocus,
+  MotionInteraction,
+} from "@/components/shared/motion-interaction";
 
 const formspreeEndpoint = "https://formspree.io/f/myewaoeb";
 
@@ -104,7 +109,7 @@ export function ContactForm() {
   return (
     <form className="space-y-5" noValidate onSubmit={handleSubmit}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
+        <MotionFocus className="space-y-2">
           <label htmlFor="contact-name" className="text-sm font-medium">
             Name
           </label>
@@ -122,9 +127,9 @@ export function ContactForm() {
               {fieldErrors.name}
             </p>
           )}
-        </div>
+        </MotionFocus>
 
-        <div className="space-y-2">
+        <MotionFocus className="space-y-2">
           <label htmlFor="contact-email" className="text-sm font-medium">
             Email
           </label>
@@ -143,10 +148,10 @@ export function ContactForm() {
               {fieldErrors.email}
             </p>
           )}
-        </div>
+        </MotionFocus>
       </div>
 
-      <div className="space-y-2">
+      <MotionFocus className="space-y-2">
         <label htmlFor="contact-subject" className="text-sm font-medium">
           Subject <span className="text-muted-foreground">(optional)</span>
         </label>
@@ -162,9 +167,9 @@ export function ContactForm() {
             {fieldErrors.subject}
           </p>
         )}
-      </div>
+      </MotionFocus>
 
-      <div className="space-y-2">
+      <MotionFocus className="space-y-2">
         <label htmlFor="contact-message" className="text-sm font-medium">
           Message
         </label>
@@ -184,46 +189,66 @@ export function ContactForm() {
             {fieldErrors.message}
           </p>
         )}
+      </MotionFocus>
+
+      <div aria-live="polite" aria-atomic="true">
+        <AnimatePresence mode="wait" initial={false}>
+          {submissionStatus === "success" && (
+            <motion.p
+              key="success"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              role="status"
+              className="text-sm text-success"
+            >
+              Your message was sent successfully. Thank you for reaching out.
+            </motion.p>
+          )}
+          {submissionStatus === "error" && (
+            <motion.p
+              key="error"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              role="alert"
+              className="text-sm text-destructive"
+            >
+              Your message could not be sent. Please try again or email me
+              directly.
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
 
-      <div aria-live="polite">
-        {submissionStatus === "success" && (
-          <p role="status" className="text-sm text-success">
-            Your message was sent successfully. Thank you for reaching out.
-          </p>
-        )}
-        {submissionStatus === "error" && (
-          <p role="alert" className="text-sm text-destructive">
-            Your message could not be sent. Please try again or email me
-            directly.
-          </p>
-        )}
-      </div>
-
-      <Button
-        type="submit"
-        size="lg"
-        disabled={submissionStatus === "submitting"}
-        className="min-h-11"
-      >
-        {submissionStatus === "submitting" ? (
-          <>
-            <LoaderCircle
-              aria-hidden="true"
-              className="animate-spin motion-reduce:animate-none"
-            />
-            Sending message
-          </>
-        ) : (
-          <>
-            Send message
-            <ArrowUpRight
-              aria-hidden="true"
-              className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
-            />
-          </>
-        )}
-      </Button>
+      <MotionInteraction className="inline-flex" pressFeedback>
+        <Button
+          type="submit"
+          size="lg"
+          disabled={submissionStatus === "submitting"}
+          className="min-h-11"
+        >
+          {submissionStatus === "submitting" ? (
+            <>
+              <LoaderCircle
+                aria-hidden="true"
+                className="animate-spin motion-reduce:animate-none"
+              />
+              Sending message
+            </>
+          ) : (
+            <>
+              Send message
+              <ArrowUpRight
+                aria-hidden="true"
+                className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+              />
+            </>
+          )}
+        </Button>
+      </MotionInteraction>
     </form>
   );
 }

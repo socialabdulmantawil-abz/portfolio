@@ -3,6 +3,7 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card";
+import { MotionInteraction } from "@/components/shared/motion-interaction";
 import { Badge } from "@/components/ui/badge";
 
 interface SkillCardProps {
@@ -12,17 +13,19 @@ interface SkillCardProps {
 
 export function SkillCard({ category, skills }: SkillCardProps) {
   return (
-    <Card className="h-full transition-[box-shadow] duration-200 hover:ring-primary/25">
-      <CardHeader>
-        <h3 className="font-heading text-base font-semibold">{category}</h3>
-      </CardHeader>
-      <CardContent className="flex flex-wrap gap-2">
-        {skills.map((skill) => (
-          <Badge key={skill} variant="secondary">
-            {skill}
-          </Badge>
-        ))}
-      </CardContent>
-    </Card>
+    <MotionInteraction className="h-full" hoverLift pressFeedback>
+      <Card className="h-full transition-[box-shadow] duration-200 hover:ring-primary/25">
+        <CardHeader>
+          <h3 className="font-heading text-base font-semibold">{category}</h3>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          {skills.map((skill) => (
+            <Badge key={skill} variant="secondary">
+              {skill}
+            </Badge>
+          ))}
+        </CardContent>
+      </Card>
+    </MotionInteraction>
   );
 }

@@ -4,6 +4,7 @@ import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SocialLinks } from "@/components/shared/social-links";
+import { MotionInteraction } from "@/components/shared/motion-interaction";
 
 const contactEmail = "social.abdulmantawil@gmail.com";
 
@@ -22,7 +23,10 @@ export function Contact() {
           titleId="contact-title"
         />
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+        <div
+          data-gsap-reveal
+          className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12"
+        >
           <div className="space-y-6">
             <div className="space-y-3">
               <h3 className="font-heading text-xl font-semibold">
@@ -34,13 +38,15 @@ export function Contact() {
               </p>
             </div>
 
-            <a
-              href={`mailto:${contactEmail}`}
-              className="inline-flex min-h-11 items-center gap-3 rounded-md text-sm font-medium text-foreground transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              <Mail aria-hidden="true" className="size-5 text-primary" />
-              {contactEmail}
-            </a>
+            <MotionInteraction className="inline-flex" hoverLift pressFeedback>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="inline-flex min-h-11 items-center gap-3 rounded-md text-sm font-medium text-foreground transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <Mail aria-hidden="true" className="size-5 text-primary" />
+                {contactEmail}
+              </a>
+            </MotionInteraction>
 
             <SocialLinks />
           </div>

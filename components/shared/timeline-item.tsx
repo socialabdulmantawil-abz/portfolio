@@ -6,7 +6,7 @@ interface TimelineItemProps {
 
 export function TimelineItem({ entry }: TimelineItemProps) {
   return (
-    <li className="relative">
+    <li data-gsap-item className="relative">
       <span
         aria-hidden="true"
         className="absolute -left-[1.875rem] top-1.5 size-3 rounded-full border-2 border-background bg-primary"

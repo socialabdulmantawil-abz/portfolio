@@ -12,6 +12,7 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="icon"
+      className="min-h-11 min-w-11"
       aria-label="Toggle color theme"
       title="Toggle color theme"
       onClick={() =>

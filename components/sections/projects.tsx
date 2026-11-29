@@ -18,9 +18,14 @@ export function Projects() {
           description="A selection of projects across AI, productivity, finance, collaboration, and sustainability."
           titleId="projects-title"
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div
+          data-gsap-stagger
+          className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        >
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <div key={project.slug} data-gsap-item className="h-full">
+              <ProjectCard project={project} />
+            </div>
           ))}
         </div>
       </Container>

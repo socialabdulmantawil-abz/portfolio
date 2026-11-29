@@ -32,13 +32,14 @@ export function Skills() {
           description="Technologies and tools I work with."
           titleId="skills-title"
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          data-gsap-stagger
+          className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {skillGroups.map((group) => (
-            <SkillCard
-              key={group.category}
-              category={group.category}
-              skills={group.skills}
-            />
+            <div key={group.category} data-gsap-item className="h-full">
+              <SkillCard category={group.category} skills={group.skills} />
+            </div>
           ))}
         </div>
       </Container>
