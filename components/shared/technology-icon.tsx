@@ -109,12 +109,14 @@ interface TechnologyIconProps {
   technology: string;
   size?: keyof typeof sizeClasses;
   className?: string;
+  invertOnHover?: boolean;
 }
 
 export function TechnologyIcon({
   technology,
   size = 14,
   className,
+  invertOnHover = true,
 }: TechnologyIconProps) {
   const asset = technologyAssets[technology];
   const iconClassName = cn(
@@ -136,7 +138,7 @@ export function TechnologyIcon({
           iconClassName,
           "object-contain",
           asset.invertInDarkMode && "dark:invert",
-          "group-hover:[filter:invert(1)_brightness(1.5)]",
+          invertOnHover && "group-hover:[filter:invert(1)_brightness(1.5)]",
           "dark:group-hover:[filter:invert(0)_brightness(1.2)]"
         )}
       />

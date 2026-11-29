@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Container } from "@/components/shared/container";
 import { MobileNav } from "@/components/layout/mobile-nav";
-import { navigationLinks, contactLink } from "@/components/layout/navigation";
+import { navigationLinks } from "@/components/layout/navigation";
 import {
   AnimatedLogo,
   MotionInteraction,
@@ -38,20 +37,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <div className="hidden lg:block">
-            <MotionInteraction className="inline-flex" hoverLift pressFeedback>
-              <Link
-                href={contactLink.href}
-                className={buttonVariants({
-                  size: "sm",
-                  className: "min-h-11 gap-2",
-                })}
-              >
-                <contactLink.icon aria-hidden="true" className="size-4" />
-                {contactLink.label}
-              </Link>
-            </MotionInteraction>
-          </div>
           <MotionInteraction className="inline-flex" pressFeedback>
             <ThemeToggle />
           </MotionInteraction>

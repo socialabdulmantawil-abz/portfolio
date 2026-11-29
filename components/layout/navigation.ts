@@ -3,7 +3,6 @@ import {
   CodeXml,
   FolderKanban,
   GraduationCap,
-  MessageCircle,
   UserRound,
 } from "lucide-react";
 
@@ -14,9 +13,3 @@ export const navigationLinks = [
   { label: "Experience", href: "#experience", icon: BriefcaseBusiness },
   { label: "Education", href: "#education", icon: GraduationCap },
 ] as const;
-
-export const contactLink = {
-  label: "Contact",
-  href: "#contact",
-  icon: MessageCircle,
-} as const;

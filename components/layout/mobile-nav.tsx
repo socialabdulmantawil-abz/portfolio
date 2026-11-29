@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { contactLink, navigationLinks } from "@/components/layout/navigation";
+import { navigationLinks } from "@/components/layout/navigation";
 
 const menuVariants = {
   open: {
@@ -97,22 +97,6 @@ export function MobileNav({ className }: MobileNavProps) {
                 </Link>
               </motion.div>
             ))}
-            <motion.div
-              variants={menuItemVariants}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Link
-                href={contactLink.href}
-                onClick={() => setOpen(false)}
-                className={buttonVariants({
-                  className: "mt-2 min-h-11 w-full gap-2",
-                })}
-              >
-                <contactLink.icon aria-hidden="true" className="size-4" />
-                {contactLink.label}
-              </Link>
-            </motion.div>
           </motion.nav>
         </SheetContent>
       </Sheet>

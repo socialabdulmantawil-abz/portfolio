@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const replayOnEnter = "restart none restart none";
+
 function getAnimatedChildren(group: HTMLElement) {
   return Array.from(group.children).filter(
     (child): child is HTMLElement =>
@@ -67,6 +69,11 @@ export function GsapScrollAnimations() {
                 stagger: 0.12,
                 ease: "power2.out",
                 delay: 0.08,
+                scrollTrigger: {
+                  trigger: heroItems[0],
+                  start: "top 88%",
+                  toggleActions: replayOnEnter,
+                },
               }
             );
           }
@@ -87,6 +94,11 @@ export function GsapScrollAnimations() {
                 duration: 0.9,
                 delay: 0.12,
                 ease: "power2.inOut",
+                scrollTrigger: {
+                  trigger: heroVisual,
+                  start: "top 88%",
+                  toggleActions: replayOnEnter,
+                },
               }
             );
 
@@ -119,7 +131,7 @@ export function GsapScrollAnimations() {
                   scrollTrigger: {
                     trigger: element,
                     start: "top 88%",
-                    once: true,
+                    toggleActions: replayOnEnter,
                   },
                 }
               );
@@ -145,7 +157,7 @@ export function GsapScrollAnimations() {
                   scrollTrigger: {
                     trigger: group,
                     start: "top 86%",
-                    once: true,
+                    toggleActions: replayOnEnter,
                   },
                 }
               );
@@ -170,7 +182,7 @@ export function GsapScrollAnimations() {
                     scrollTrigger: {
                       trigger: timeline,
                       start: "top 82%",
-                      once: true,
+                      toggleActions: replayOnEnter,
                     },
                   }
                 );

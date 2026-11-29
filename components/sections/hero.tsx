@@ -9,6 +9,7 @@ import {
   TechnologyTooltip,
 } from "@/components/shared/technology-icon";
 import { MotionInteraction } from "@/components/shared/motion-interaction";
+import { profile } from "@/lib/profile";
 
 const outerOrbitSkills = [
   { name: "Python", position: "left-1/2 top-0" },
@@ -30,23 +31,23 @@ export function Hero() {
   return (
     <Section
       id="home"
-      className="flex flex-1 items-center py-10 sm:py-12 lg:py-16"
+      className="hero-section flex items-center py-10 sm:py-12 lg:py-16"
     >
-      <Container>
+      <Container className="hero-content relative z-10">
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:gap-12">
           <div className="space-y-7">
             <div className="space-y-5">
               <p
                 data-gsap="hero-item"
-                className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-secondary-foreground"
+                className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-white/80"
               >
-                Full-Stack Developer
+                {profile.role}
               </p>
               <h1
                 data-gsap="hero-item"
                 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
               >
-                <span className="block text-muted-foreground">
+                <span className="block text-white/80">
                   Hello, I&apos;m{" "}
                   <span
                     aria-hidden="true"
@@ -55,16 +56,15 @@ export function Hero() {
                     👋
                   </span>
                 </span>
-                <span className="mt-2 block text-foreground">
-                  ABDUL E. MANTAWIL
+                <span className="mt-2 block uppercase text-white">
+                  {profile.name}
                 </span>
               </h1>
               <p
                 data-gsap="hero-item"
-                className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+                className="max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8"
               >
-                A Computer science graduate exploring full-stack development
-                and building practical projects along the way.
+                {profile.headline}
               </p>
             </div>
 
@@ -90,7 +90,8 @@ export function Hero() {
                   className={buttonVariants({
                     variant: "outline",
                     size: "lg",
-                    className: "min-h-11 gap-2",
+                    className:
+                      "min-h-11 gap-2 border-white/55 bg-white/10 text-white hover:bg-white/20 hover:text-white",
                   })}
                 >
                   Contact Me

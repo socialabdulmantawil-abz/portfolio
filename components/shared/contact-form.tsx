@@ -153,7 +153,7 @@ export function ContactForm() {
 
       <MotionFocus className="space-y-2">
         <label htmlFor="contact-subject" className="text-sm font-medium">
-          Subject <span className="text-muted-foreground">(optional)</span>
+          Subject
         </label>
         <Input
           id="contact-subject"
@@ -179,7 +179,6 @@ export function ContactForm() {
           rows={6}
           minLength={10}
           maxLength={5000}
-          placeholder="How can I help?"
           className="min-h-36 resize-y"
           required
           {...getFieldProps("message")}
