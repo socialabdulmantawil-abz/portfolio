@@ -4,44 +4,55 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Container } from "@/components/shared/container";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { navigationLinks, contactLink } from "@/components/layout/navigation";
+import {
+  AnimatedLogo,
+  MotionInteraction,
+} from "@/components/shared/motion-interaction";
 
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link
-          href="#home"
-          aria-current="page"
-          className="shrink-0 rounded-md font-heading text-lg font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          Portfolio
-        </Link>
+        <AnimatedLogo />
 
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-1 lg:flex"
         >
           {navigationLinks.map((link) => (
-            <Link
+            <MotionInteraction
               key={link.href}
-              href={link.href}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="inline-flex"
+              hoverLift
+              pressFeedback
             >
-              {link.label}
-            </Link>
+              <Link
+                href={link.href}
+                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                {link.label}
+              </Link>
+            </MotionInteraction>
           ))}
         </nav>
 
         <div className="flex items-center gap-1">
           <div className="hidden lg:block">
-            <Link
-              href={contactLink.href}
-              className={buttonVariants({ size: "sm" })}
-            >
-              {contactLink.label}
-            </Link>
+            <MotionInteraction className="inline-flex" hoverLift pressFeedback>
+              <Link
+                href={contactLink.href}
+                  className={buttonVariants({
+                    size: "sm",
+                    className: "min-h-11",
+                  })}
+              >
+                {contactLink.label}
+              </Link>
+            </MotionInteraction>
           </div>
-          <ThemeToggle />
+          <MotionInteraction className="inline-flex" pressFeedback>
+            <ThemeToggle />
+          </MotionInteraction>
           <MobileNav className="lg:hidden" />
         </div>
       </Container>

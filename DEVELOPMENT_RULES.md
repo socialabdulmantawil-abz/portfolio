@@ -430,6 +430,13 @@ Avoid:
 5. Respect `prefers-reduced-motion`.
 6. Never make an animation necessary to understand or operate the interface.
 
+### Animation Tooling
+
+- Use GSAP and ScrollTrigger for coordinated section reveals and scroll-driven sequences.
+- Use Motion for hover, press, focus, logo, and menu interactions.
+- Keep static section content server-rendered and isolate animation setup in small client components.
+- Leave content visible by default and skip scroll animations when reduced motion is requested.
+
 ---
 
 # 7. Responsive Design

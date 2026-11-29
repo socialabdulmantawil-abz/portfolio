@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
 import { SocialLinks } from "@/components/shared/social-links";
+import { MotionInteraction } from "@/components/shared/motion-interaction";
 
 export function Hero() {
   return (
@@ -13,12 +14,18 @@ export function Hero() {
     >
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:gap-16">
-          <div className="space-y-7 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700">
+          <div className="space-y-7">
             <div className="space-y-5">
-              <p className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-secondary-foreground">
+              <p
+                data-gsap="hero-item"
+                className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-secondary-foreground"
+              >
                 Full-Stack Developer
               </p>
-              <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1
+                data-gsap="hero-item"
+                className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+              >
                 <span className="block text-muted-foreground">
                   Hello, I&apos;m
                 </span>
@@ -26,7 +33,10 @@ export function Hero() {
                   ABDUL E. MANTAWIL
                 </span>
               </h1>
-              <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              <p
+                data-gsap="hero-item"
+                className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+              >
                 Computer science graduate and programmer with a strong
                 foundation in software development, problem-solving, and
                 computer systems. Eager to apply my skills to build reliable,
@@ -34,34 +44,38 @@ export function Hero() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="#projects"
-                className={buttonVariants({
-                  size: "lg",
-                  className: "gap-2",
-                })}
-              >
-                View Projects
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
-                />
-              </Link>
-              <Link
-                href="#contact"
-                className={buttonVariants({
-                  variant: "outline",
-                  size: "lg",
-                  className: "gap-2",
-                })}
-              >
-                Contact Me
-                <ArrowRight
-                  aria-hidden="true"
-                  className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
-                />
-              </Link>
+            <div data-gsap="hero-item" className="flex flex-wrap gap-3">
+              <MotionInteraction className="inline-flex" hoverLift pressFeedback>
+                <Link
+                  href="#projects"
+                  className={buttonVariants({
+                    size: "lg",
+                    className: "min-h-11 gap-2",
+                  })}
+                >
+                  View Projects
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+                  />
+                </Link>
+              </MotionInteraction>
+              <MotionInteraction className="inline-flex" hoverLift pressFeedback>
+                <Link
+                  href="#contact"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "min-h-11 gap-2",
+                  })}
+                >
+                  Contact Me
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+                  />
+                </Link>
+              </MotionInteraction>
             </div>
 
             <SocialLinks />
@@ -69,7 +83,8 @@ export function Hero() {
 
           <div
             aria-hidden="true"
-            className="relative mx-auto flex aspect-square w-full max-w-xs items-center justify-center motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-700 motion-safe:delay-150 sm:max-w-sm lg:max-w-md"
+            data-gsap="hero-visual"
+            className="relative mx-auto flex aspect-square w-full max-w-xs items-center justify-center sm:max-w-sm lg:max-w-md"
           >
             <div className="absolute inset-4 rounded-full border border-dashed border-border" />
             <div className="absolute inset-10 rounded-full border border-border bg-surface" />

@@ -22,6 +22,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
+      data-gsap-reveal
       className={cn(
         "space-y-3",
         align === "center" && "mx-auto max-w-2xl text-center",

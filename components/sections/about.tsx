@@ -3,6 +3,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Section } from "@/components/shared/section";
 import { buttonVariants } from "@/components/ui/button";
+import { MotionInteraction } from "@/components/shared/motion-interaction";
 
 export function About() {
   return (
@@ -14,28 +15,39 @@ export function About() {
             title="About me"
             titleId="about-title"
           />
-          <div className="space-y-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            <p>
+          <div
+            data-gsap-stagger
+            className="space-y-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+          >
+            <p data-gsap-item>
               I&apos;m a computer science graduate and programmer with a strong
               foundation in software development, problem-solving, and computer
               systems.
             </p>
-            <p>
+            <p data-gsap-item>
               I&apos;m eager to apply my skills to build reliable, user-focused
               solutions and continue growing as a developer.
             </p>
-            <a
-              href="/resume-abdul-mantawil.pdf"
-              download
-              className={buttonVariants({
-                variant: "outline",
-                size: "lg",
-                className: "mt-2 gap-2",
-              })}
-            >
-              Download Resume
-              <Download aria-hidden="true" />
-            </a>
+            <div data-gsap-item>
+              <MotionInteraction
+                className="inline-flex"
+                hoverLift
+                pressFeedback
+              >
+                <a
+                  href="/resume-abdul-mantawil.pdf"
+                  download
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "mt-2 min-h-11 gap-2",
+                  })}
+                >
+                  Download Resume
+                  <Download aria-hidden="true" />
+                </a>
+              </MotionInteraction>
+            </div>
           </div>
         </div>
       </Container>

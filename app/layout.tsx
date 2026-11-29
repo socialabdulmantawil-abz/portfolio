@@ -3,6 +3,7 @@ import { Geist_Mono, Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { AnimationProvider } from "@/components/shared/animation-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
@@ -29,11 +30,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
+        <noscript>
+          <style>
+            {`[data-motion-logo] { opacity: 1 !important; transform: none !important; }`}
+          </style>
+        </noscript>
         <ThemeProvider>
           <TooltipProvider>
-            <Navbar />
-            {children}
-            <Footer />
+            <AnimationProvider>
+              <Navbar />
+              {children}
+              <Footer />
+            </AnimationProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>
