@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { Home, Menu } from "lucide-react";
 import { motion } from "motion/react";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -74,8 +74,9 @@ export function MobileNav({ className }: MobileNavProps) {
                 href="#home"
                 aria-current="page"
                 onClick={() => setOpen(false)}
-                className="block min-h-11 rounded-md px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                className="flex min-h-11 items-center gap-3 rounded-md px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
               >
+                <Home aria-hidden="true" className="size-4 shrink-0" />
                 Home
               </Link>
             </motion.div>
@@ -89,8 +90,9 @@ export function MobileNav({ className }: MobileNavProps) {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block min-h-11 rounded-md px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                  className="flex min-h-11 items-center gap-3 rounded-md px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                 >
+                  <link.icon aria-hidden="true" className="size-4 shrink-0" />
                   {link.label}
                 </Link>
               </motion.div>
@@ -104,9 +106,10 @@ export function MobileNav({ className }: MobileNavProps) {
                 href={contactLink.href}
                 onClick={() => setOpen(false)}
                 className={buttonVariants({
-                  className: "mt-2 min-h-11 w-full",
+                  className: "mt-2 min-h-11 w-full gap-2",
                 })}
               >
+                <contactLink.icon aria-hidden="true" className="size-4" />
                 {contactLink.label}
               </Link>
             </motion.div>
