@@ -155,6 +155,27 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+@keyframes wave-hand {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30%,
+  50% {
+    transform: rotate(14deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
+.wave-hand {
+  animation: wave-hand 1.8s ease-in-out 1;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

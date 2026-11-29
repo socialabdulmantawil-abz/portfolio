@@ -16,7 +16,7 @@ export function Projects() {
         <SectionHeading
           icon={FolderKanban}
           title="Projects"
-          description="A selection of projects across AI, productivity, finance, collaboration, and sustainability."
+          description="A collection of projects across Python, JavaScript and Node.js, and hybrid development."
           titleId="projects-title"
         />
         <div

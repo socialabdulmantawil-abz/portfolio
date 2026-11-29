@@ -20,7 +20,19 @@ export function TimelineItem({ entry }: TimelineItemProps) {
             {entry.period}
           </p>
         </div>
-        <p className="font-medium text-foreground">{entry.organization}</p>
+        {entry.organization && (
+          <p className="font-medium text-foreground">{entry.organization}</p>
+        )}
+        {entry.organizationDetail && (
+          <p className="ml-4 text-sm italic text-muted-foreground">
+            {entry.organizationDetail}
+          </p>
+        )}
+        {entry.location && (
+          <p className="ml-4 text-sm italic text-muted-foreground">
+            {entry.location}
+          </p>
+        )}
         {entry.details && (
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
             {entry.details.map((detail) => (

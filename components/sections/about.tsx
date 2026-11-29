@@ -20,13 +20,13 @@ export function About() {
             className="space-y-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
           >
             <p data-gsap-item>
-              I&apos;m a computer science graduate and programmer with a strong
-              foundation in software development, problem-solving, and computer
-              systems.
-            </p>
-            <p data-gsap-item>
-              I&apos;m eager to apply my skills to build reliable, user-focused
-              solutions and continue growing as a developer.
+              I have a foundation in software development and computer systems,
+              with hands-on experience from personal projects. I enjoy turning
+              ideas into practical applications, writing clear and maintainable
+              code, and learning new tools as I work. I&apos;m continuing to
+              develop my skills in full-stack development and looking forward to
+              contributing to projects where I can grow through real-world
+              experience.
             </p>
             <div data-gsap-item>
               <MotionInteraction
