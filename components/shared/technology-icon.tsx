@@ -1,5 +1,12 @@
 import Image from "next/image";
-import { CodeXml, GitBranch } from "lucide-react";
+import {
+  ChartNoAxesColumnIncreasing,
+  CodeXml,
+  GitBranch,
+  RadioTower,
+  Workflow,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const technologyAssets: Record<
@@ -10,15 +17,27 @@ const technologyAssets: Record<
   Java: { src: "/images/java.svg" },
   JavaScript: { src: "/images/javascript.svg" },
   TypeScript: { src: "/images/typescript.svg" },
+  FastAPI: { src: "/images/fast-api.svg" },
+  "Next.js": { src: "/images/nextjs.svg", invertInDarkMode: true },
   React: { src: "/images/reactjs.svg" },
   "React Native": { src: "/images/reactjs.svg" },
   "Node.js": { src: "/images/nodejs.svg" },
+  Express: { src: "/images/expressjs-dark.svg", invertInDarkMode: true },
   MySQL: { src: "/images/mysql.svg" },
   MongoDB: { src: "/images/mongodb.svg" },
   PostgreSQL: { src: "/images/postgresql.svg" },
+  Firebase: { src: "/images/firebase.svg" },
+  Docker: { src: "/images/docker.svg" },
   "Visual Studio Code": { src: "/images/vscode.svg" },
   GitHub: { src: "/images/github-dark.svg", invertInDarkMode: true },
   "GitHub Actions": { src: "/images/github-dark.svg", invertInDarkMode: true },
+};
+
+const technologyIcons: Record<string, LucideIcon> = {
+  Git: GitBranch,
+  LangChain: Workflow,
+  "Chart.js": ChartNoAxesColumnIncreasing,
+  WebSockets: RadioTower,
 };
 
 const sizeClasses = {
@@ -59,6 +78,6 @@ export function TechnologyIcon({
     );
   }
 
-  const Icon = technology === "Git" ? GitBranch : CodeXml;
+  const Icon = technologyIcons[technology] ?? CodeXml;
   return <Icon aria-hidden="true" className={iconClassName} />;
 }
