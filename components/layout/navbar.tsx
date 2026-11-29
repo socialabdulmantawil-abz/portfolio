@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Container } from "@/components/shared/container";
@@ -12,9 +13,16 @@ export function Navbar() {
         <Link
           href="#home"
           aria-current="page"
-          className="shrink-0 rounded-md font-heading text-lg font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          Portfolio
+          <Image
+            src="/images/Logo.png"
+            alt="ABZ logo: Automate, Build, Optimize"
+            width={1254}
+            height={1254}
+            sizes="48px"
+            className="size-12 rounded-full object-cover"
+          />
         </Link>
 
         <nav
@@ -25,7 +33,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="min-h-11 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {link.label}
             </Link>
