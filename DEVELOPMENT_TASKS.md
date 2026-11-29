@@ -575,47 +575,47 @@ components/
 
 ## SEO
 
-- [ ] Configure page title.
-- [ ] Configure page description.
-- [ ] Configure metadata.
-- [ ] Configure Open Graph metadata.
-- [ ] Configure social sharing image.
-- [ ] Configure favicon.
-- [ ] Add sitemap if appropriate.
-- [ ] Add robots.txt.
-- [ ] Use semantic headings.
-- [ ] Review image alternative text.
+- [x] Configure page title.
+- [x] Configure page description.
+- [~] Configure metadata; absolute URLs await a public domain.
+- [~] Configure Open Graph metadata; absolute image URLs await a public domain.
+- [x] Configure social sharing image.
+- [x] Configure favicon.
+- [ ] Add sitemap if appropriate; deferred until a public domain is selected.
+- [x] Add robots.txt.
+- [x] Use semantic headings.
+- [x] Review image alternative text.
 
 ## Accessibility
 
-- [ ] Verify keyboard navigation.
-- [ ] Verify focus indicators.
-- [ ] Verify accessible names.
-- [ ] Verify form labels.
-- [ ] Verify color contrast.
-- [ ] Verify dialog accessibility.
-- [ ] Verify reduced motion.
-- [ ] Verify mobile touch targets.
+- [x] Verify keyboard navigation.
+- [x] Verify focus indicators.
+- [x] Verify accessible names.
+- [x] Verify form labels.
+- [x] Verify color contrast.
+- [x] Verify dialog accessibility.
+- [x] Verify reduced motion.
+- [x] Verify mobile touch targets.
 
 ## Performance
 
-- [ ] Optimize images.
-- [ ] Use Next.js image optimization where appropriate.
-- [ ] Avoid unnecessary client components.
-- [ ] Reduce unnecessary dependencies.
-- [ ] Review JavaScript bundle size.
-- [ ] Avoid unnecessary re-renders.
-- [ ] Review loading behavior.
-- [ ] Verify production build.
+- [x] Optimize page images with Next.js; the navigation logo uses `next/image`.
+- [x] Use Next.js image optimization where appropriate.
+- [x] Avoid unnecessary client components.
+- [x] Reduce unnecessary dependencies.
+- [x] Review JavaScript bundle size.
+- [x] Avoid unnecessary re-renders.
+- [x] Review loading behavior.
+- [x] Verify production build.
 
 ## Acceptance Criteria
 
-- [ ] SEO metadata is configured.
-- [ ] Accessibility issues are addressed.
-- [ ] Images are optimized.
-- [ ] Production build succeeds.
-- [ ] No significant console errors.
-- [ ] No TypeScript errors.
+- [~] SEO metadata is configured; absolute URLs await the public domain.
+- [x] Accessibility issues are addressed.
+- [x] Images are optimized.
+- [x] Production build succeeds.
+- [x] No significant console errors.
+- [x] No TypeScript errors.
 
 ---
 
@@ -691,20 +691,20 @@ Update this section after every completed phase.
 | 7     | Experience and Education           | [x]    |
 | 8     | Contact Section                    | [x]    |
 | 9     | Animations and Visual Polish       | [x]    |
-| 10    | SEO, Accessibility and Performance | [ ]    |
+| 10    | SEO, Accessibility and Performance | [~]    |
 | 11    | Final Testing and Deployment       | [ ]    |
 
 ## CURRENT DEVELOPMENT STATE
 
-**Current Phase:** Phase 9 — Animations and Visual Polish — Completed
+**Current Phase:** Phase 10 — SEO, Accessibility and Performance — In Progress
 
-**Current Task:** Phase 9 is verified, including responsive layouts, theme switching, card/button feedback, and reduced-motion behavior.
+**Current Task:** Host-independent Phase 10 work and checks are complete; domain-dependent metadata URLs remain deferred.
 
 **Last Completed Phase:** Phase 9 — Animations and Visual Polish
 
-**Blocked Tasks:** None
+**Deferred to Phase 11:** Set `NEXT_PUBLIC_SITE_URL` after selecting the deployment domain, then configure the canonical URL and sitemap URL. Until then, Next.js resolves generated social image URLs against localhost.
 
-**Next Action:** Wait for user approval before starting Phase 10 — SEO, Accessibility and Performance.
+**Next Action:** Wait for approval before Phase 11; then set the public URL and finish host-specific SEO metadata.
 
 ---
 

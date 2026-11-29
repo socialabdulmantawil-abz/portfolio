@@ -87,7 +87,7 @@ export function AnimatedLogo() {
       <Link
         href="#home"
         aria-current="page"
-        aria-label="Abdul E. Mantawil — home"
+        aria-label="ABZ logo: Automate, Build, Optimize — home"
         className="block rounded-full focus-visible:outline-2 focus-visible:outline-ring"
       >
         <Image

@@ -74,7 +74,7 @@ export function MobileNav({ className }: MobileNavProps) {
                 href="#home"
                 aria-current="page"
                 onClick={() => setOpen(false)}
-                className="block min-h-11 rounded-md px-3 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                className="block min-h-11 rounded-md px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
               >
                 Home
               </Link>
@@ -89,7 +89,7 @@ export function MobileNav({ className }: MobileNavProps) {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block min-h-11 rounded-md px-3 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                  className="block min-h-11 rounded-md px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {link.label}
                 </Link>

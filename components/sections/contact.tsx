@@ -41,7 +41,7 @@ export function Contact() {
             <MotionInteraction className="inline-flex" hoverLift pressFeedback>
               <a
                 href={`mailto:${contactEmail}`}
-                className="inline-flex min-h-11 items-center gap-3 rounded-md text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className="inline-flex min-h-11 items-center gap-3 rounded-md text-sm font-medium text-foreground transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 <Mail aria-hidden="true" className="size-5 text-primary" />
                 {contactEmail}

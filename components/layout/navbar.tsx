@@ -28,7 +28,7 @@ export function Navbar() {
             >
               <Link
                 href={link.href}
-                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {link.label}
               </Link>
@@ -41,10 +41,10 @@ export function Navbar() {
             <MotionInteraction className="inline-flex" hoverLift pressFeedback>
               <Link
                 href={contactLink.href}
-                  className={buttonVariants({
-                    size: "sm",
-                    className: "min-h-11",
-                  })}
+                className={buttonVariants({
+                  size: "sm",
+                  className: "min-h-11",
+                })}
               >
                 {contactLink.label}
               </Link>
