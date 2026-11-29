@@ -7,7 +7,7 @@ export function Section({
 }: ComponentProps<"section">) {
   return (
     <section
-      className={cn("scroll-mt-24 py-16 sm:py-20", className)}
+      className={cn("scroll-mt-24 py-10 sm:py-14", className)}
       {...props}
     />
   );

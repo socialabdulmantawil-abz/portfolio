@@ -27,9 +27,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
       >
         <CardHeader>
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-heading text-lg font-semibold leading-snug">
-              {project.name}
-            </h3>
+            <div className="space-y-1">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                {project.category}
+              </p>
+              <h3 className="font-heading text-lg font-semibold leading-snug">
+                {project.name}
+              </h3>
+            </div>
             {project.featured && <Badge>Featured</Badge>}
           </div>
           <CardDescription className="text-sm leading-6">

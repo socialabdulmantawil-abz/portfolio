@@ -11,6 +11,30 @@ function getAnimatedChildren(group: HTMLElement) {
   );
 }
 
+function animateOrbit(orbit: HTMLElement, rotation: number, duration: number) {
+  const animation = {
+    duration,
+    ease: "none" as const,
+    repeat: -1,
+  };
+
+  gsap.to(orbit, {
+    ...animation,
+    rotation,
+    transformOrigin: "50% 50%",
+  });
+
+  orbit
+    .querySelectorAll<HTMLElement>("[data-gsap-orbit-icon]")
+    .forEach((icon) => {
+      gsap.to(icon, {
+        ...animation,
+        rotation: -rotation,
+        transformOrigin: "50% 50%",
+      });
+    });
+}
+
 export function GsapScrollAnimations() {
   useEffect(() => {
     const requestIdleCallback = window.requestIdleCallback as
@@ -56,17 +80,29 @@ export function GsapScrollAnimations() {
               {
                 autoAlpha: 0,
                 y: 12,
-                clipPath: "inset(0 0 100% 0 round 1.25rem)",
               },
               {
                 autoAlpha: 1,
                 y: 0,
-                clipPath: "inset(0 0 0 0 round 1.25rem)",
                 duration: 0.9,
                 delay: 0.12,
                 ease: "power2.inOut",
               }
             );
+
+            const outerOrbit = heroVisual.querySelector<HTMLElement>(
+              '[data-gsap-orbit="outer"]'
+            );
+            if (outerOrbit) {
+              animateOrbit(outerOrbit, 360, 60);
+            }
+
+            const innerOrbit = heroVisual.querySelector<HTMLElement>(
+              '[data-gsap-orbit="inner"]'
+            );
+            if (innerOrbit) {
+              animateOrbit(innerOrbit, -360, 45);
+            }
           }
 
           gsap.utils

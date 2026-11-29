@@ -1,5 +1,6 @@
 export interface Project {
   slug: string;
+  category: string;
   name: string;
   description: string;
   technologies: readonly string[];

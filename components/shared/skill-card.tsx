@@ -4,7 +4,10 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 import { MotionInteraction } from "@/components/shared/motion-interaction";
-import { TechnologyIcon } from "@/components/shared/technology-icon";
+import {
+  TechnologyIcon,
+  TechnologyTooltip,
+} from "@/components/shared/technology-icon";
 import { Badge } from "@/components/ui/badge";
 
 interface SkillCardProps {
@@ -21,10 +24,20 @@ export function SkillCard({ category, skills }: SkillCardProps) {
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {skills.map((skill) => (
-            <Badge key={skill} variant="secondary">
-              <TechnologyIcon technology={skill} size={14} />
-              {skill}
-            </Badge>
+            <TechnologyTooltip
+              key={skill}
+              technology={skill}
+              renderAs="span"
+              className="group cursor-help"
+            >
+              <Badge
+                variant="secondary"
+                className="transition-colors duration-200 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background dark:group-hover:border-primary dark:group-hover:bg-primary dark:group-hover:text-primary-foreground"
+              >
+                <TechnologyIcon technology={skill} size={14} />
+                {skill}
+              </Badge>
+            </TechnologyTooltip>
           ))}
         </CardContent>
       </Card>
