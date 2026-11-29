@@ -12,7 +12,7 @@ interface SkillCardProps {
 
 export function SkillCard({ category, skills }: SkillCardProps) {
   return (
-    <Card className="h-full">
+    <Card className="h-full transition-[box-shadow] duration-200 hover:ring-primary/25">
       <CardHeader>
         <h3 className="font-heading text-base font-semibold">{category}</h3>
       </CardHeader>

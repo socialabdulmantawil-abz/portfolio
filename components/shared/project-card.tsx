@@ -18,7 +18,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card
       className={cn(
-        "h-full",
+        "h-full transition-[box-shadow] duration-200 hover:ring-primary/25",
         project.featured && "border-l-2 border-l-primary"
       )}
     >

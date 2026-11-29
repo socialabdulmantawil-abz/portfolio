@@ -43,7 +43,10 @@ export function Hero() {
                 })}
               >
                 View Projects
-                <ArrowUpRight aria-hidden="true" />
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+                />
               </Link>
               <Link
                 href="#contact"
@@ -54,7 +57,10 @@ export function Hero() {
                 })}
               >
                 Contact Me
-                <ArrowRight aria-hidden="true" />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+                />
               </Link>
             </div>
 

@@ -8,7 +8,7 @@ export function Footer() {
         <p>Portfolio</p>
         <Link
           href="#home"
-          className="w-fit rounded-md text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+          className="w-fit rounded-md text-foreground underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
         >
           Back to top
         </Link>
