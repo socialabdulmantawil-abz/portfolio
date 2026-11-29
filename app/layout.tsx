@@ -16,9 +16,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Abdul E. Mantawil | Full-Stack Developer";
+const siteDescription =
+  "Explore the portfolio of Abdul E. Mantawil, a computer science graduate and full-stack developer sharing projects, skills, and experience.";
+const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
-  title: "Developer Portfolio",
-  description: "A personal portfolio showcasing software projects and experience.",
+  metadataBase: publicSiteUrl ? new URL(publicSiteUrl) : undefined,
+  title: siteTitle,
+  description: siteDescription,
+  applicationName: "Abdul E. Mantawil Portfolio",
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    siteName: "Abdul E. Mantawil",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -31,6 +50,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
           <TooltipProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-foreground focus:ring-3 focus:ring-ring/50"
+            >
+              Skip to main content
+            </a>
             <Navbar />
             {children}
             <Footer />

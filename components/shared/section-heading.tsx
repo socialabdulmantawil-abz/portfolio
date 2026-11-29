@@ -29,7 +29,9 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="font-mono text-sm text-secondary-foreground">{eyebrow}</p>
+        <p className="font-mono text-sm text-foreground dark:text-secondary-foreground">
+          {eyebrow}
+        </p>
       )}
       <h2
         id={titleId}
