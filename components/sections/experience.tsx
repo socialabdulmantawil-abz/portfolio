@@ -1,3 +1,4 @@
+import { BriefcaseBusiness } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Section } from "@/components/shared/section";
@@ -13,7 +14,7 @@ export function Experience() {
     >
       <Container>
         <SectionHeading
-          eyebrow="Professional experience"
+          icon={BriefcaseBusiness}
           title="Experience"
           titleId="experience-title"
         />

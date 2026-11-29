@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, UserRound } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Section } from "@/components/shared/section";
@@ -11,7 +11,7 @@ export function About() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
           <SectionHeading
-            eyebrow="Background"
+            icon={UserRound}
             title="About me"
             titleId="about-title"
           />

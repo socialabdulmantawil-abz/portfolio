@@ -216,8 +216,7 @@ export function ContactForm() {
               role="alert"
               className="text-sm text-destructive"
             >
-              Your message could not be sent. Please try again or email me
-              directly.
+              Your message could not be sent. Please try again.
             </motion.p>
           )}
         </AnimatePresence>

@@ -1,3 +1,4 @@
+import { FolderKanban } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { ProjectCard } from "@/components/shared/project-card";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -13,7 +14,7 @@ export function Projects() {
     >
       <Container>
         <SectionHeading
-          eyebrow="Selected work"
+          icon={FolderKanban}
           title="Projects"
           description="A selection of projects across AI, productivity, finance, collaboration, and sustainability."
           titleId="projects-title"

@@ -4,6 +4,7 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 import { MotionInteraction } from "@/components/shared/motion-interaction";
+import { TechnologyIcon } from "@/components/shared/technology-icon";
 import { Badge } from "@/components/ui/badge";
 
 interface SkillCardProps {
@@ -21,6 +22,7 @@ export function SkillCard({ category, skills }: SkillCardProps) {
         <CardContent className="flex flex-wrap gap-2">
           {skills.map((skill) => (
             <Badge key={skill} variant="secondary">
+              <TechnologyIcon technology={skill} size={14} />
               {skill}
             </Badge>
           ))}
