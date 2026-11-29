@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Section } from "@/components/shared/section";
 import { buttonVariants } from "@/components/ui/button";
 import { MotionInteraction } from "@/components/shared/motion-interaction";
+import { profile } from "@/lib/profile";
 
 export function About() {
   return (
@@ -20,13 +21,7 @@ export function About() {
             className="space-y-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
           >
             <p data-gsap-item>
-              I have a foundation in software development and computer systems,
-              with hands-on experience from personal projects. I enjoy turning
-              ideas into practical applications, writing clear and maintainable
-              code, and learning new tools as I work. I&apos;m continuing to
-              develop my skills in full-stack development and looking forward to
-              contributing to projects where I can grow through real-world
-              experience.
+              {profile.summary}
             </p>
             <div data-gsap-item>
               <MotionInteraction
@@ -35,7 +30,7 @@ export function About() {
                 pressFeedback
               >
                 <a
-                  href="/resume-abdul-mantawil.pdf"
+                  href="/resume"
                   download
                   className={buttonVariants({
                     variant: "outline",

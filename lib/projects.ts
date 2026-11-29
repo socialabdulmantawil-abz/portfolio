@@ -6,7 +6,7 @@ export const projects: Project[] = [
     category: "Plain Python",
     name: "Personal Task Tracker",
     description: "A simple app for organizing daily tasks and marking them complete.",
-    technologies: ["Python", "JSON", "Command-line interface"],
+    technologies: ["Python", "JSON"],
     featured: true,
   },
   {
@@ -14,7 +14,7 @@ export const projects: Project[] = [
     category: "Plain Python",
     name: "Expense Tracker",
     description: "Record purchases and review spending by category or month.",
-    technologies: ["Python", "CSV", "Command-line interface"],
+    technologies: ["Python", "CSV"],
     featured: true,
   },
   {
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     category: "Plain Python",
     name: "Quiz Game",
     description: "Answer multiple-choice questions and see your score at the end.",
-    technologies: ["Python", "Lists and dictionaries", "Command-line interface"],
+    technologies: ["Python"],
     featured: false,
   },
   {
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     category: "Plain Python",
     name: "Contact Book",
     description: "Store contact details and search, edit, or remove entries.",
-    technologies: ["Python", "JSON", "Command-line interface"],
+    technologies: ["Python", "JSON"],
     featured: false,
   },
   {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     category: "JavaScript and Node.js",
     name: "Book Finder",
     description: "Search for books by title and browse matching results.",
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "Google Books API"],
+    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express"],
     featured: false,
   },
   {

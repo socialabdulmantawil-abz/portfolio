@@ -1,13 +1,6 @@
 import { MotionInteraction } from "@/components/shared/motion-interaction";
 import { TechnologyIcon } from "@/components/shared/technology-icon";
-
-const socialProfiles = [
-  {
-    label: "GitHub",
-    href: "https://github.com/socialabdulmantawil-abz",
-    technology: "GitHub",
-  },
-] as const;
+import { socialProfiles } from "@/lib/profile";
 
 export function SocialLinks() {
   return (

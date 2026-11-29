@@ -32,7 +32,7 @@ export function SkillCard({ category, skills }: SkillCardProps) {
             >
               <Badge
                 variant="secondary"
-                className="transition-colors duration-200 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background dark:group-hover:border-primary dark:group-hover:bg-primary dark:group-hover:text-primary-foreground"
+                className="h-6 gap-1.5 overflow-visible px-2.5 py-1 transition-colors duration-200 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background dark:group-hover:border-primary dark:group-hover:bg-primary dark:group-hover:text-primary-foreground"
               >
                 <TechnologyIcon technology={skill} size={14} />
                 {skill}

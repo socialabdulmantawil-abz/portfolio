@@ -3,25 +3,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SkillCard } from "@/components/shared/skill-card";
 import { Section } from "@/components/shared/section";
-
-const skillGroups = [
-  {
-    category: "Languages",
-    skills: ["Python", "Java", "JavaScript"],
-  },
-  {
-    category: "Frameworks & Runtime",
-    skills: ["React", "Node.js"],
-  },
-  {
-    category: "Databases",
-    skills: ["MySQL", "MongoDB"],
-  },
-  {
-    category: "Tools",
-    skills: ["Git", "GitHub", "Visual Studio Code"],
-  },
-] as const;
+import { skillGroups } from "@/lib/skills";
 
 export function Skills() {
   return (

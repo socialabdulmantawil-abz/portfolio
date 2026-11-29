@@ -176,6 +176,85 @@
   animation: wave-hand 1.8s ease-in-out 1;
 }
 
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  background-image: url("/sec-summary-satellite.webp");
+  background-position: center 32%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero-section::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgb(8 13 23 / 38%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-content nav[aria-label="Social profiles"] a {
+  color: rgb(255 255 255 / 82%);
+}
+
+.hero-content nav[aria-label="Social profiles"] a:hover {
+  color: #fff;
+}
+
+@media (max-width: 639px) {
+  .hero-section {
+    background-position: 70% center;
+  }
+}
+
+.satellite-starfield {
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--foreground) 32%, transparent) 0.75px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--primary) 36%, transparent) 1px,
+      transparent 1.4px
+    );
+  background-position:
+    0 0,
+    19px 23px;
+  background-size:
+    41px 41px,
+    67px 67px;
+}
+
+.satellite-drift {
+  left: 12%;
+  top: 25%;
+  filter: drop-shadow(
+    0 0 5px color-mix(in srgb, var(--primary) 45%, transparent)
+  );
+  animation: satellite-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes satellite-drift {
+  from {
+    left: 12%;
+    top: 25%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+  }
+  50% {
+    left: 50%;
+    top: 8%;
+    transform: translate(-50%, -50%) rotate(-14deg);
+  }
+  to {
+    left: 88%;
+    top: 25%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -208,5 +287,9 @@
   [data-motion-logo] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .satellite-drift {
+    animation: none;
   }
 }

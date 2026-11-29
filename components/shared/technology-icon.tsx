@@ -3,8 +3,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
-  BookOpen,
-  Braces,
   ChartNoAxesColumnIncreasing,
   CloudSun,
   CodeXml,
@@ -12,7 +10,6 @@ import {
   FileSpreadsheet,
   GitBranch,
   RadioTower,
-  Terminal,
   Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -57,10 +54,7 @@ const technologyIcons: Record<string, LucideIcon> = {
   "Chart.js": ChartNoAxesColumnIncreasing,
   WebSockets: RadioTower,
   CSV: FileSpreadsheet,
-  "Command-line interface": Terminal,
-  "Lists and dictionaries": Braces,
   "Weather API": CloudSun,
-  "Google Books API": BookOpen,
   SQLite: Database,
 };
 
@@ -89,10 +83,7 @@ const technologyDescriptions: Record<string, string> = {
   CSS: "Stylesheet language for presenting web pages.",
   JSON: "Lightweight text format for storing and exchanging structured data.",
   CSV: "Text format for storing tabular data separated by commas.",
-  "Command-line interface": "Text-based interface for running commands and interacting with software.",
-  "Lists and dictionaries": "Python data structures for ordered values and key-value data.",
   "Weather API": "Service interface for retrieving weather data.",
-  "Google Books API": "Service for searching and accessing Google Books data.",
   SQLite: "Lightweight relational database stored in a local file.",
   LangChain: "Framework for building applications powered by language models.",
   "Chart.js": "JavaScript library for flexible data visualizations.",
@@ -109,12 +100,14 @@ interface TechnologyIconProps {
   technology: string;
   size?: keyof typeof sizeClasses;
   className?: string;
+  invertColorsOnHover?: boolean;
 }
 
 export function TechnologyIcon({
   technology,
   size = 14,
   className,
+  invertColorsOnHover = false,
 }: TechnologyIconProps) {
   const asset = technologyAssets[technology];
   const iconClassName = cn(
@@ -136,8 +129,8 @@ export function TechnologyIcon({
           iconClassName,
           "object-contain",
           asset.invertInDarkMode && "dark:invert",
-          "group-hover:[filter:invert(1)_brightness(1.5)]",
-          "dark:group-hover:[filter:invert(0)_brightness(1.2)]"
+          invertColorsOnHover &&
+            "group-hover:[filter:invert(1)_brightness(1.5)] dark:group-hover:[filter:invert(0)_brightness(1.2)]"
         )}
       />
     );
