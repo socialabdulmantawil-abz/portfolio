@@ -177,10 +177,18 @@
 }
 
 .hero-content nav[aria-label="Social profiles"] a {
-  color: rgb(255 255 255 / 82%);
+  color: #000;
 }
 
 .hero-content nav[aria-label="Social profiles"] a:hover {
+  color: #000;
+}
+
+.dark .hero-content nav[aria-label="Social profiles"] a {
+  color: #fff;
+}
+
+.dark .hero-content nav[aria-label="Social profiles"] a:hover {
   color: #fff;
 }
 
@@ -210,37 +218,6 @@
   overflow: hidden;
   min-height: calc(100vh - 4rem);
   min-height: calc(100dvh - 4rem);
-}
-
-.hero-section::before,
-.hero-section::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  pointer-events: none;
-}
-
-.hero-section::before {
-  background-image: url("/sec-summary-satellite.webp");
-  background-position: center 32%;
-  background-repeat: no-repeat;
-  background-size: cover;
-  opacity: 0.85;
-}
-
-.hero-section::after {
-  background: color-mix(in srgb, var(--background) 58%, transparent);
-}
-
-.dark .hero-section::after {
-  background: rgb(8 13 23 / 38%);
-}
-
-@media (max-width: 639px) {
-  .hero-section::before {
-    background-position: 70% center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
 import { SocialLinks } from "@/components/shared/social-links";
@@ -34,78 +35,89 @@ export function Hero() {
       className="hero-section flex items-center py-10 sm:py-12 lg:py-16"
     >
       <Container className="hero-content relative z-10">
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:gap-12">
-          <div className="space-y-7">
-            <div className="space-y-5">
-              <p
-                data-gsap="hero-item"
-                className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-white/80"
-              >
-                {profile.role}
-              </p>
-              <h1
-                data-gsap="hero-item"
-                className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
-              >
-                <span className="block text-white/80">
-                  Hello, I&apos;m{" "}
-                  <span
-                    aria-hidden="true"
-                    className="wave-hand inline-block origin-[70%_70%]"
-                  >
-                    👋
+        <ContainerScroll
+          className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:gap-12"
+          titleComponent={
+            <div className="space-y-7">
+              <div className="space-y-5">
+                <p
+                  data-gsap="hero-item"
+                  className="font-mono text-sm font-medium uppercase tracking-[0.16em] text-black dark:text-white"
+                >
+                  {profile.role}
+                </p>
+                <h1
+                  data-gsap="hero-item"
+                  className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
+                >
+                  <span className="block text-black dark:text-white">
+                    Hello, I&apos;m{" "}
+                    <span
+                      aria-hidden="true"
+                      className="wave-hand inline-block origin-[70%_70%]"
+                    >
+                      👋
+                    </span>
                   </span>
-                </span>
-                <span className="mt-2 block uppercase text-white">
-                  {profile.name}
-                </span>
-              </h1>
-              <p
-                data-gsap="hero-item"
-                className="max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8"
-              >
-                {profile.headline}
-              </p>
-            </div>
-
-            <div data-gsap="hero-item" className="flex flex-wrap gap-3">
-              <MotionInteraction className="inline-flex" hoverLift pressFeedback>
-                <Link
-                  href="#projects"
-                  className={buttonVariants({
-                    size: "lg",
-                    className: "min-h-11 gap-2",
-                  })}
+                  <span className="mt-2 block uppercase text-black dark:text-white">
+                    {profile.name}
+                  </span>
+                </h1>
+                <p
+                  data-gsap="hero-item"
+                  className="max-w-2xl text-base leading-7 text-black dark:text-white sm:text-lg sm:leading-8"
                 >
-                  View Projects
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
-                  />
-                </Link>
-              </MotionInteraction>
-              <MotionInteraction className="inline-flex" hoverLift pressFeedback>
-                <Link
-                  href="#contact"
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                    className:
-                      "min-h-11 gap-2 border-white/55 bg-white/10 text-white hover:bg-white/20 hover:text-white",
-                  })}
+                  {profile.headline}
+                </p>
+              </div>
+
+              <div data-gsap="hero-item" className="flex flex-wrap gap-3">
+                <MotionInteraction
+                  className="inline-flex"
+                  hoverLift
+                  pressFeedback
                 >
-                  Contact Me
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
-                  />
-                </Link>
-              </MotionInteraction>
+                  <Link
+                    href="#projects"
+                    className={buttonVariants({
+                      size: "lg",
+                      className: "min-h-11 gap-2",
+                    })}
+                  >
+                    View Projects
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+                    />
+                  </Link>
+                </MotionInteraction>
+                <MotionInteraction
+                  className="inline-flex"
+                  hoverLift
+                  pressFeedback
+                >
+                  <Link
+                    href="#contact"
+                    className={buttonVariants({
+                      variant: "outline",
+                      size: "lg",
+                      className:
+                        "min-h-11 gap-2 border-black/40 bg-black/5 text-black hover:bg-black/10 hover:text-black dark:border-white/55 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white",
+                    })}
+                  >
+                    Contact Me
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="transition-transform group-hover/button:translate-x-0.5 group-focus-visible/button:translate-x-0.5"
+                    />
+                  </Link>
+                </MotionInteraction>
+              </div>
+
+              <SocialLinks />
             </div>
-
-            <SocialLinks />
-          </div>
-
+          }
+        >
           <div
             data-gsap="hero-visual"
             className="relative mx-auto flex aspect-square w-full max-w-xs items-center justify-center sm:max-w-sm lg:max-w-md"
@@ -148,7 +160,7 @@ export function Hero() {
               ))}
             </div>
           </div>
-        </div>
+        </ContainerScroll>
       </Container>
     </Section>
   );

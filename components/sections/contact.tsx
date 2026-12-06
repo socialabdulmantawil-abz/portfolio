@@ -15,8 +15,8 @@ export function Contact() {
       <Container>
         <SectionHeading
           icon={MessageCircle}
-          title="Contact"
-          description="Have a project in mind or want to connect? Send me a message."
+          title="Contact Me!"
+          description="Want to connect? Send me a message."
           titleId="contact-title"
         />
 
@@ -27,7 +27,8 @@ export function Contact() {
           <div className="space-y-6">
             <div className="space-y-3">
               <h3 className="font-heading text-xl font-semibold">
-                Let&apos;s start a conversation
+                Let&apos;s talk! I&apos;m always open to new opportunities and
+                collaborations.
               </h3>
               <p className="text-muted-foreground">
                 Use the form to send a message. You can also find me on GitHub.
